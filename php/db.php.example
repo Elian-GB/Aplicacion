@@ -1,0 +1,73 @@
+<?php
+/**
+ * Archivo de conexión a la base de datos
+ * Este archivo maneja la conexión entre PHP y MySQL
+ * 
+ * INSTRUCCIONES:
+ * 1. Copia este archivo y renómbralo a 'db.php'
+ * 2. Edita 'db.php' con tus credenciales reales
+ */
+
+// Configuración de la base de datos
+// Cambia estos valores según tu configuración local
+define('DB_HOST', 'localhost');      // Dirección del servidor MySQL
+define('DB_NAME', 'gestion_tareas'); // Nombre de la base de datos
+define('DB_USER', 'tu_usuario');     // Usuario de MySQL
+define('DB_PASS', 'tu_contraseña');  // Contraseña de MySQL
+
+/**
+ * Función para obtener la conexión a la base de datos
+ * Usa PDO (PHP Data Objects) para una conexión segura
+ * @return PDO|null Retorna la conexión o null si hay error
+ */
+function obtenerConexion() {
+    try {
+        // Crear la cadena de conexión (DSN: Data Source Name)
+        $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4";
+        
+        // Opciones de configuración de PDO
+        $opciones = [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,  // Lanzar excepciones en errores
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // Retornar arrays asociativos por defecto
+            PDO::ATTR_EMULATE_PREPARES => false, // Usar prepared statements reales para seguridad
+        ];
+        
+        // Crear la conexión PDO
+        $pdo = new PDO($dsn, DB_USER, DB_PASS, $opciones);
+        
+        return $pdo;
+    } catch (PDOException $e) {
+        // En caso de error, registrar el mensaje
+        error_log("Error de conexión a la base de datos: " . $e->getMessage());
+        // Retornar null para manejar el error de forma controlada
+        return null;
+    }
+}
+
+/**
+ * Iniciar sesión si la conexión es exitosa
+ * Esto permite usar las funciones de sesión de PHP
+ */
+session_start();
+
+/**
+ * Función auxiliar para verificar si el usuario está autenticado
+ * @return bool True si el usuario tiene sesión activa, false en caso contrario
+ */
+function estaAutenticado() {
+    return isset($_SESSION['usuario_id']) && isset($_SESSION['username']);
+}
+
+/**
+ * Función para redirigir al login si no está autenticado
+ * Útil para proteger páginas que requieren autenticación
+ */
+function requerirAutenticacion() {
+    if (!estaAutenticado()) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'No autenticado']);
+        exit;
+    }
+}
+
+?>

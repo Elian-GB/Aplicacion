@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tareas Diarias</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader" style="display: none;">
+        <div class="preloader-content">
+            <div class="loader"></div>
+            <p>Iniciando sesión...</p>
+        </div>
+    </div>
+
+    <!-- Contenedor principal de la aplicación -->
+    <div class="container">
+        <!-- SECCIÓN DE LOGIN (visible cuando no hay sesión) -->
+        <div id="loginSection" class="login-section">
+            <div class="login-card">
+                <h1>Gestión de Tareas</h1>
+                <p class="subtitle">Organiza tus tareas diarias</p>
+                
+                <!-- Pestañas para alternar entre login y registro -->
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="mostrarLogin()">Iniciar Sesión</button>
+                    <button class="tab-btn" onclick="mostrarRegistro()">Registrarse</button>
+                </div>
+                
+                <!-- Formulario de Login -->
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginUsername">Usuario:</label>
+                        <input type="text" id="loginUsername" placeholder="Ingresa tu usuario" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña:</label>
+                        <input type="password" id="loginPassword" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                    <div id="loginError" class="error-message"></div>
+                </form>
+                
+                <!-- Formulario de Registro -->
+                <form id="registerForm" class="auth-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="registerUsername">Usuario:</label>
+                        <input type="text" id="registerUsername" placeholder="Elige un nombre de usuario" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email:</label>
+                        <input type="email" id="registerEmail" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña:</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="registerPassword" placeholder="Mínimo 8 caracteres" required>
+                            <button type="button" class="toggle-password" data-target="registerPassword" aria-label="Mostrar contraseña">Mostrar</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrarse</button>
+                    <div id="registerError" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- SECCIÓN PRINCIPAL DE TAREAS (visible cuando hay sesión) -->
+        <div id="tasksSection" class="tasks-section" style="display: none;">
+            <!-- Barra superior con información del usuario -->
+            <header class="header">
+                <div class="header-content">
+                    <h2>Bienvenido, <span id="usernameDisplay"></span></h2>
+                    <button onclick="cerrarSesion()" class="btn btn-secondary">Cerrar Sesión</button>
+                </div>
+            </header>
+            
+            <!-- Contenedor principal de contenido -->
+            <main class="main-content">
+                <!-- Formulario para agregar nueva tarea -->
+                <div class="add-task-card">
+                    <h3>Nueva Tarea</h3>
+                    <form id="addTaskForm">
+                        <div class="form-group">
+                            <input type="text" id="taskTitulo" placeholder="Título de la tarea" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="taskDescripcion" placeholder="Descripción (opcional)" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Agregar Tarea</button>
+                    </form>
+                </div>
+                
+                <!-- Filtros de tareas -->
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filtrarTareas('todas')">Todas</button>
+                    <button class="filter-btn" onclick="filtrarTareas('pendiente')">Pendientes</button>
+                    <button class="filter-btn" onclick="filtrarTareas('completada')">Completadas</button>
+                </div>
+                
+                <!-- Contador de tareas -->
+                <div class="task-stats">
+                    <span>Total: <strong id="totalCount">0</strong></span>
+                    <span>Pendientes: <strong id="pendingCount">0</strong></span>
+                    <span>Completadas: <strong id="completedCount">0</strong></span>
+                </div>
+                
+                <!-- Lista de tareas -->
+                <div id="tasksList" class="tasks-list">
+                    <!-- Las tareas se cargarán dinámicamente aquí mediante JavaScript -->
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Script JavaScript que maneja toda la lógica -->
+    <script src="../js/script.js"></script>
+</body>
+</html>
